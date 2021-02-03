@@ -4,7 +4,7 @@ Los patrones de diseño de creación están basados en la creación de nuevos ob
 ### Definición
 Este patrón define una interfaz para crear un objeto, pero permite que las subclases decidan qué clase instanciar; básicamente tenemos una clase genérica que delega la instancia a las subclases mediante un constructor virtual.
 ### Cuando Utilizarlo
-cuando se necesita administrar colecciones de objetos que son diferentes pero que tienen propiedades o características muy parecidas.
+Cuando se necesita administrar colecciones de objetos que son diferentes pero que tienen propiedades o características muy parecidas.
 ### Beneficios
 * Cumple con el principio de responsabilidad única
 * Cumple con el principio de abierto/cerrado
@@ -20,6 +20,7 @@ En este ejemplo seremos dueños de una tienda de vehículos de todo tipo, en nue
 * Motocicletas -> 2 ruedas, combustión
 * Autos -> 4 ruedas, combustión
 * Auto eléctrico -> 4 ruedas, eléctrico
+
 Como todos son vehículos creamos una clase Vehicle de la que hereden las demás subclases:
 
 ```Javascript
