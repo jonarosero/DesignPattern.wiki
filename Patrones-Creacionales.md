@@ -16,7 +16,7 @@ cuando se necesita administrar colecciones de objetos que son diferentes pero qu
 Lenguaje escogido: Javascript
 
 En este ejemplo seremos dueños de una tienda de vehículos de todo tipo, en nuestro inventario tenemos por ahora:
-* bicicleta -> 2 ruedas, manual
+* Bicicleta -> 2 ruedas, manual
 * Motocicletas -> 2 ruedas, combustión
 * Autos -> 4 ruedas, combustión
 * Auto eléctrico -> 4 ruedas, eléctrico
