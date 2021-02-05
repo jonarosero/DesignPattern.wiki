@@ -106,6 +106,9 @@ Cuando se necesite agregar comportamientos adicionales a los objetos en tiempo d
 * El desempeño decae si existen demasiados decoradores
 * Los decoradores pueden complicar el proceso de creación de instancia de objeto, ya que no solo tienen que crear una instancia del componente, si no que también envolverlo en varios decoradores
 
+### Estructura
+![](https://lh6.googleusercontent.com/vIoskk-tgi1crMhB0O-Cd3lQZwpYOEfs8_tPxCvTC5hK0yHjlIXHDIVLJa-gwRhoesr-BLI-nUhctVOn1FUAD6XWOVKtQNzUoZ8nayfwYarmy5JkpQ)
+
 ### Ejemplo
 Lenguaje escogido: Javascript
 
