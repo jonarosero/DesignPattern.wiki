@@ -129,6 +129,7 @@ Se recomienda su uso cuando existen varias familias de objetos, nos podemos dar 
 
 ### Ejemplo
 Lenguaje escogido: Javascript
+
 Volvemos a nuestra tienda de vehículos, en esta ocasión vamos a vender motos y autos y los vamos a dividir de esta manera:
 Autos
 * Sedan
