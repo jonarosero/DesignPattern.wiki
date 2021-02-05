@@ -128,6 +128,7 @@ Se recomienda su uso cuando existen varias familias de objetos, nos podemos dar 
 ![](https://lh5.googleusercontent.com/C9plgsRJaiC2bF98ngyS1qew3FJLaSAQbJ4O8fKsTcKnzkHm1Fsf_5N3ewrpRQNx_G0EzZIxpDdpve9GQ7ZyeW5OR-Y9sunUF0hCoBI3JD8cMvIQcwA)
 
 ### Ejemplo
+Lenguaje escogido: Javascript
 Volvemos a nuestra tienda de vehículos, en esta ocasión vamos a vender motos y autos y los vamos a dividir de esta manera:
 Autos
 * Sedan
