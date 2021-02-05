@@ -289,5 +289,5 @@ class VehicleAbstractFactory {
   }
 }
 
-export default FactoryProvider;
+export default VehicleAbstractFactory;
 ```
