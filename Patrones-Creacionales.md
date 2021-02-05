@@ -141,6 +141,7 @@ Motos
 * Motoneta
 * Clásica
 * Cuadrón 
+
 Como vimos hemos dividido a los vehículos en 2 familias los autos y las motos, lo que haces es seguir el patrón Factory dentro de cada familia resultando MotoFactory y CarFactory; luego creamos un Factory para crear vehículos de cada familia obteniendo VehicleAbstractFactory.
 
 ```Javascript
@@ -163,6 +164,7 @@ class Vehicle {
 
 export default Vehicle;
 ```
+
 ```Javascript
 ///Auto
 import Vehicle from "./Vehicle";
@@ -274,6 +276,7 @@ class MotoFactory {
 
 export default MotorcycleFactory;
 ```
+
 ```Javascript
 ///Factory para todas las familias de vehículos
 import CarFactory from "./CarFactory";
