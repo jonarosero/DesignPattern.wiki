@@ -83,11 +83,173 @@ class FileLogger extends Logger {
 
 ## Strategy
 ### Nivel de aplicación
+Objeto
+
 ### Definición
+Strategy es un patrón de diseño de comportamiento que te permite definir una familia de algoritmos, colocar cada uno de ellos en una clase separada y hacer sus objetos intercambiables.
+
 ### Cuando utilizarlo
+Cuando ser quiera utilizar distintas variantes de un algoritmo dentro de un objeto y poder cambiar de un algoritmo a otro durante el tiempo de ejecución.  O cuando tengas muchas clases similares que sólo se diferencien en la forma en que ejecutan cierto comportamiento.
+
 ### Beneficios
+* Intercambiar algoritmos usados dentro de un objeto durante el tiempo de ejecución
+* Aislar los detalles de implementación de un algoritmo del código que lo utiliza
+* Sustituyes la herencia por composición
+
 ### Desventajas
+* Los clientes deben conocer las diferencias entre estrategias para poder seleccionar la adecuada
+* Si sólo tienes un par de algoritmos que raramente cambian, no hay una razón real para complicar el programa en exceso con nuevas clases e interfaces que vengan con el patrón
+
 ### Estructura
+![](https://refactoring.guru/images/patterns/diagrams/strategy/structure.png)
+
 ### Ejemplo
 Lenguaje escogido: Dart
+
+Bienvenido al año 1987 Capcom ha lanzado un juego llamado Street Fighter les ha ido medianamente bien así que quieren sacar la secuela. En esta nueva versión el personaje puede tener cuatro movimientos: patear, golpear, esquivar y saltar. Todos los personajes tienen los movimientos de esquivar y golpear pero patear y saltar son opcionales. Tu como viajero en el tiempo que ya sabe sobre programación orientada a objetos y patrones de diseño has sido contratado para programar el comportamiento de los personajes. El primer instinto es crear la clase Fighter y que el resto de personajes hereden de Fighter.
+
+¿Mmm, pero qué pasa si un personaje no realiza un movimiento de salto? Todavía hereda el comportamiento de salto de la superclase. Aunque puede anular el salto para no hacer nada en ese caso. Pero es posible que tenga que hacerlo para muchas clases existentes y ocuparse de eso también para las clases futuras. Esto también dificultaría el mantenimiento. Entonces no podemos usar la herencia aquí. 
+
+Por suerte eres todo un pro de los patrones de diseño vienes del siglo XXI cuando ya se han resuelto muchos de estos problemas, así que puedes aplicar el patrón de Strategy. Lo primero es identificar los comportamientos que puedan variar entre diferentes clases en el futuro y separarlos. En nuestro caso saltar y patear tendremos que sacarlos de Fighter y crear un nuevo conjunto de clases para representar cada comportamiento.
+
+La clase Fighter ahora delegará su comportamiento de patadas y saltos en lugar de utilizar los métodos de patadas y saltos definidos en la clase Fighter o su subclases.
+
+```Dart
+///Peleador Génerico
+abstract class Fighter {
+  KickBehavior kickBehavior;
+  JumpBehavior jumpBehavior;
+
+  Fighter(this.kickBehavior, this.jumpBehavior);
+
+  setKickStrategy(KickBehavior kickBehavior){
+    this.kickBehavior = kickBehavior;
+  }
+  
+  setJumpStrategy(JumpBehavior jumpBehavior){
+    this.jumpBehavior = jumpBehavior;
+  }
+
+  void kick() {
+    kickBehavior.kick();
+  }
+
+  void jump() {
+    jumpBehavior.jump();
+  }
+
+  void display();
+
+  void dodge() {
+    print("Esquiva");
+  }
+
+  void punch() {
+    print("Golpea");
+  }
+}
+```
+
+```Dart
+///Comportamiento de patada
+
+abstract class KickBehavior {
+   void kick();
+}
+
+class LightningKick implements KickBehavior {
+    @override
+    void kick() {
+        print ("Hadouken")
+    }
+}
+
+class TornadoKick implements KickBehavior {
+    @override
+    void kick(){
+        print ("Tatsumaki Senpuu Kyaku")
+    }
+}
+```
+
+```Dart
+///Comportamiento del salto
+
+abstract class JumpBehavior{
+   void kick();
+}
+
+class OneJump implements JumpBehavior{
+    @override
+    void jump() {
+        print ("Shoryuken")
+    }
+}
+
+class DoubleJump implements JumpBehavior{
+    @override
+    void jump(){
+        print ("Shinkuu Hadouken")
+    }
+}
+```
+
+```Dart
+///Luchador Ryu
+
+class Ryu extends Fighter {
+   Ryu (KickBehavior kickBehavior, JumpBehavior jumpBehavior) : 
+      super(kickBehavior, jumpBehavior);
+
+   @override
+   void display(){
+      print("¡Debes vencer a mi Puño del Dragón para tener una oportunidad!")
+   }
+
+   @override
+   void dodge(){}
+}
+```
+```Dart
+///Luchador Ken
+
+class ken extends Fighter {
+   Ken (KickBehavior kickBehavior, JumpBehavior jumpBehavior) : 
+      super(kickBehavior, jumpBehavior);
+
+   @override
+   void display(){
+      print("¡Atácame si te atreves, te aplastaré!")
+   }
+
+   @override
+   void dodge(){}
+}
+```
+
+```Dart
+///Implementar
+
+main(){
+
+   JumpBehavior oneJump = OneJump();
+   JumpBehavior dobleJump = DobleJump();
+   KickBehavior lightningKick = LightningKick();
+   KickBehavior tornadoKick = TornadoKick();
+
+   Fighter ryu = Ryu(tornadoKick, oneJump);
+   ryu.display();
+
+   ryu.punch();
+   ryu.kick();
+   ryu.jump();
+
+   ryu.setJumpStrategy(DobleJump);
+   ryu.setKickStrategy(lightningKick);
+   
+   ryu.dodge();
+   ryu.kick();
+   ryu.jump();
+}
+```
 
